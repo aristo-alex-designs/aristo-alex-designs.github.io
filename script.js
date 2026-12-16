@@ -36,7 +36,7 @@ const currencyLocales = {
   EUR: "en-IE",
   GBP: "en-GB"
 };
-let exchangeRates = null;
+let exchangeRates = { INR: 1 };
 let selectedCurrency = "INR";
 
 function formatPrice(amount, currency) {
@@ -59,12 +59,11 @@ function updateServicePrices() {
     const body = `Hello Aristo, I'm interested in ${card.dataset.service}. The starting price shown is ${formattedPrice}. Please share the next steps.`;
 
     priceElement.textContent = formattedPrice;
-    card.href = `mailto:aristoalexdesigns@gmail.com?${new URLSearchParams({
-      subject,
-      body
-    })}`;
+    card.href = `mailto:aristoalexdesigns@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
 }
+
+updateServicePrices();
 
 currencyButtons.forEach((button) => {
   button.addEventListener("click", () => {
