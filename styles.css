@@ -47,12 +47,12 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
 .hero-note > span:first-child { grid-row: span 2; color: var(--accent); font: 14px var(--serif); }
 .hero-note strong { color: var(--ink); font-size: 10px; font-weight: 500; letter-spacing: .03em; }
 .hero-visual { position: relative; width: min(100%, 470px); height: 510px; justify-self: center; display: grid; place-items: center; }
-.portrait { z-index: 1; width: min(70%, 300px); height: 380px; border: 1px solid rgba(255,255,255,.55); background-color: #222; background-image: linear-gradient(0deg, rgba(10,10,10,.48), transparent 35%), url("assets/beacons-profile.png"); background-repeat: no-repeat; background-size: auto, 420px auto; background-position: center, 55% 7.5%; filter: grayscale(1); box-shadow: 0 30px 100px rgba(0,0,0,.5); }
+.identity-mark { z-index: 1; width: 300px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: radial-gradient(circle at 50% 35%, rgba(213,185,162,.16), rgba(16,16,16,.18) 58%, rgba(16,16,16,.8)); box-shadow: 0 30px 100px rgba(0,0,0,.42); }
+.identity-mark span { font-size: 7px; letter-spacing: .22em; color: var(--muted); }
+.identity-mark strong { font: 500 62px/1 var(--serif); letter-spacing: -.08em; }
 .orbit { position: absolute; width: 410px; height: 410px; border: 1px solid rgba(238,232,224,.13); border-radius: 50%; }
 .orbit-one::after { content: ""; position: absolute; top: 36px; right: 69px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .orbit-two { width: 500px; height: 500px; border-color: rgba(238,232,224,.06); }
-.portrait-caption { position: absolute; z-index: 2; left: 50%; bottom: 8px; width: min(70%, 300px); display: flex; justify-content: space-between; gap: 8px; transform: translateX(-50%); font-size: 7px; letter-spacing: .13em; text-shadow: 0 1px 5px #000; }
-.portrait-caption span:last-child { color: #d2ccc4; }
 .visual-index { position: absolute; right: -24px; bottom: 69px; color: var(--muted); font-size: 7px; letter-spacing: .19em; writing-mode: vertical-rl; }
 .scroll-cue { position: absolute; left: 10vw; bottom: 35px; display: flex; align-items: center; gap: 12px; color: var(--muted); font-size: 9px; letter-spacing: .12em; text-transform: uppercase; }
 .scroll-cue span { width: 30px; height: 1px; background: var(--accent); }
@@ -106,7 +106,6 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
   .site-header { padding: 0 6vw; }
   .hero { min-height: 720px; padding-right: 6vw; padding-left: 6vw; }
   .hero-visual { height: 440px; }
-  .portrait { height: 330px; }
   .orbit { width: 340px; height: 340px; }
   .orbit-two { width: 420px; height: 420px; }
   .section-wrap { padding-right: 7vw; padding-left: 7vw; }
@@ -129,8 +128,7 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
   .hero-intro { max-width: 420px; font-size: 13px; }
   .hero-note { margin-top: 34px; }
   .hero-visual { width: 100%; height: 410px; margin-top: 25px; }
-  .portrait { width: 65%; height: 330px; background-size: auto, 365px auto; background-position: center, 55% 7.5%; }
-  .portrait-caption { width: 65%; bottom: 20px; font-size: 6px; }
+  .identity-mark { width: 250px; height: 250px; }
   .orbit { width: 290px; height: 290px; }
   .orbit-two { width: 350px; height: 350px; }
   .visual-index { right: 0; bottom: 58px; }
