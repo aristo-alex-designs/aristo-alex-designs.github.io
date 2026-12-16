@@ -47,9 +47,9 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
 .hero-note > span:first-child { grid-row: span 2; color: var(--accent); font: 14px var(--serif); }
 .hero-note strong { color: var(--ink); font-size: 10px; font-weight: 500; letter-spacing: .03em; }
 .hero-visual { position: relative; width: min(100%, 470px); height: 510px; justify-self: center; display: grid; place-items: center; }
-.identity-mark { z-index: 1; width: 300px; height: 300px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; border: 1px solid rgba(255,255,255,.35); border-radius: 50%; background: radial-gradient(circle at 50% 35%, rgba(213,185,162,.16), rgba(16,16,16,.18) 58%, rgba(16,16,16,.8)); box-shadow: 0 30px 100px rgba(0,0,0,.42); }
-.identity-mark span { font-size: 7px; letter-spacing: .22em; color: var(--muted); }
-.identity-mark strong { font: 500 62px/1 var(--serif); letter-spacing: -.08em; }
+.portrait { z-index: 1; width: min(70%, 300px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); background: url("assets/Aristo_Alex.jpeg") center 42% / cover no-repeat; filter: grayscale(1); box-shadow: 0 30px 100px rgba(0,0,0,.5); }
+.portrait-caption { position: absolute; z-index: 2; left: 50%; bottom: 68px; width: min(70%, 300px); display: flex; justify-content: space-between; gap: 8px; transform: translateX(-50%); font-size: 7px; letter-spacing: .13em; text-shadow: 0 1px 5px #000; }
+.portrait-caption span:last-child { color: #d2ccc4; }
 .orbit { position: absolute; width: 410px; height: 410px; border: 1px solid rgba(238,232,224,.13); border-radius: 50%; }
 .orbit-one::after { content: ""; position: absolute; top: 36px; right: 69px; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .orbit-two { width: 500px; height: 500px; border-color: rgba(238,232,224,.06); }
@@ -128,7 +128,6 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
   .hero-intro { max-width: 420px; font-size: 13px; }
   .hero-note { margin-top: 34px; }
   .hero-visual { width: 100%; height: 410px; margin-top: 25px; }
-  .identity-mark { width: 250px; height: 250px; }
   .orbit { width: 290px; height: 290px; }
   .orbit-two { width: 350px; height: 350px; }
   .visual-index { right: 0; bottom: 58px; }
