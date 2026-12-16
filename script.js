@@ -12,7 +12,7 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 
 if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
   const revealItems = document.querySelectorAll(
-    ".services-heading, .service-card, .about-content, .journey-heading, .journey-card, .connect-content, .platform-note, .closing > *"
+    ".services-heading, .service-card, .portfolio-heading, .portfolio-tile, .connect-content, .platform-note, .closing > *"
   );
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
