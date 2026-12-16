@@ -76,6 +76,63 @@ const requestSubject = document.getElementById("request-subject");
 const requestMessage = document.getElementById("request-message");
 const openEmail = document.getElementById("open-email");
 const requestStatus = document.getElementById("request-status");
+const clientName = document.getElementById("client-name");
+const clientEmail = document.getElementById("client-email");
+const projectPrompt = document.getElementById("project-prompt");
+const projectDetails = document.getElementById("project-details");
+const projectDeadline = document.getElementById("project-deadline");
+const projectBudget = document.getElementById("project-budget");
+const projectReference = document.getElementById("project-reference");
+let activeServiceCard = null;
+
+const servicePrompts = {
+  "Photo Designing": {
+    prompt: "What do you need designed or retouched?",
+    placeholder: "Describe the images, poster, event, or key visual you have in mind…"
+  },
+  "Video Designing": {
+    prompt: "What kind of video or edit do you need?",
+    placeholder: "Share the platform, footage, style, or stream graphics you need…"
+  },
+  "3D Designing": {
+    prompt: "What would you like to bring into 3D?",
+    placeholder: "Describe the product, scene, style, and where the render will be used…"
+  },
+  "UI UX Designing": {
+    prompt: "What experience or interface are you planning?",
+    placeholder: "Tell me about the app, website, audience, or brand system…"
+  }
+};
+
+function buildRequestBody() {
+  const service = activeServiceCard?.dataset.service;
+  const price = activeServiceCard?.querySelector("[data-price-display]").textContent;
+  const lines = [
+    "Hello Aristo,",
+    "",
+    `I'd like to request ${service}.`,
+    `Starting price shown: ${price}.`,
+    "",
+    `Name: ${clientName.value.trim() || "Not provided"}`,
+    `Reply email: ${clientEmail.value.trim() || "Not provided"}`,
+    `Ideal timeline: ${projectDeadline.value || "Not specified"}`,
+    `Budget: ${projectBudget.value.trim() || "Not specified"}`,
+    `Reference link: ${projectReference.value.trim() || "Not provided"}`,
+    "",
+    "Project details:",
+    projectDetails.value.trim() || "I would like to discuss the project with you.",
+    "",
+    "Please let me know the next steps."
+  ];
+
+  return lines.join("\n");
+}
+
+function updateRequestPreview() {
+  if (!activeServiceCard) return;
+  requestMessage.value = buildRequestBody();
+  openEmail.href = makeMailto(requestSubject.value, requestMessage.value);
+}
 
 serviceCards.forEach((card) => {
   card.addEventListener("click", (event) => {
@@ -92,22 +149,41 @@ serviceCards.forEach((card) => {
 
     event.preventDefault();
     const service = card.dataset.service;
-    const price = card.querySelector("[data-price-display]").textContent;
+    activeServiceCard = card;
     const subject = `${service} Request`;
-    const body = `Hello Aristo,\n\nI would like to request ${service}.\n\nThe starting price shown is ${price}. Please share the next steps.`;
+    const prompt = servicePrompts[service] || {
+      prompt: "What are you looking to create?",
+      placeholder: "Share a few details about your project…"
+    };
 
     requestTitle.textContent = `Let's talk ${service}.`;
-    requestDescription.textContent = `Your ${service} request is ready to send to aristoalexdesigns@gmail.com.`;
+    requestDescription.textContent = `Tell me a little about your ${service.toLowerCase()} project. Your answers will be added to an email draft for you to review.`;
     requestSubject.value = subject;
-    requestMessage.value = body;
-    openEmail.href = makeMailto(subject, body);
+    projectPrompt.textContent = prompt.prompt;
+    projectDetails.placeholder = prompt.placeholder;
+    clientName.value = "";
+    clientEmail.value = "";
+    projectDetails.value = "";
+    projectDeadline.value = "";
+    projectBudget.value = "";
+    projectReference.value = "";
+    updateRequestPreview();
     requestStatus.textContent = "";
     requestDialog.showModal();
+    projectDetails.focus();
   });
 });
 
-requestMessage?.addEventListener("input", () => {
-  openEmail.href = makeMailto(requestSubject.value, requestMessage.value);
+[
+  clientName,
+  clientEmail,
+  projectDetails,
+  projectDeadline,
+  projectBudget,
+  projectReference
+].forEach((field) => {
+  field?.addEventListener("input", updateRequestPreview);
+  field?.addEventListener("change", updateRequestPreview);
 });
 
 document.getElementById("close-request")?.addEventListener("click", () => {
@@ -126,7 +202,7 @@ requestDialog?.addEventListener("click", (event) => {
 });
 
 document.getElementById("copy-request")?.addEventListener("click", async () => {
-  const copyText = `To: aristoalexdesigns@gmail.com\nSubject: ${requestSubject.value}\n\n${requestMessage.value}`;
+  const copyText = `To: aristoalexdesigns@gmail.com\nSubject: ${requestSubject.value}\n\n${buildRequestBody()}`;
 
   try {
     if (!navigator.clipboard?.writeText) {

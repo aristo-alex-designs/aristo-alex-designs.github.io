@@ -110,10 +110,13 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
 .request-dialog h2 { margin: 0 0 9px; font: 500 30px/1.2 var(--serif); }
 .request-description { margin-bottom: 22px; color: var(--muted); font-size: 11px; line-height: 1.6; }
 .request-field { display: grid; gap: 7px; margin-top: 15px; color: var(--muted); font-size: 9px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.request-field input, .request-field textarea { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 2px; outline: none; background: #101010; color: var(--ink); font: 12px/1.65 var(--sans); letter-spacing: normal; text-transform: none; }
-.request-field input:focus, .request-field textarea:focus { border-color: var(--accent); }
+.field-optional { color: #77736d; font-size: 8px; font-weight: 400; letter-spacing: .04em; text-transform: none; }
+.request-field input, .request-field textarea, .request-field select { width: 100%; padding: 12px; border: 1px solid var(--line); border-radius: 2px; outline: none; background: #101010; color: var(--ink); font: 12px/1.65 var(--sans); letter-spacing: normal; text-transform: none; }
+.request-field input:focus, .request-field textarea:focus, .request-field select:focus { border-color: var(--accent); }
 .request-field input[readonly] { color: #c3beb7; }
 .request-field textarea { resize: vertical; }
+.request-field textarea[readonly] { color: #c3beb7; }
+.request-field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 .request-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .button-outline { border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
 .button-outline:hover { border-color: var(--accent); }
@@ -237,6 +240,7 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
   .service-arrow { grid-column: 3; grid-row: 1 / span 2; }
   .request-dialog { padding: 22px 18px; }
   .request-dialog h2 { font-size: 26px; }
+  .request-field-row { grid-template-columns: 1fr; gap: 0; }
   .request-actions { display: grid; grid-template-columns: 1fr; }
   .request-actions .button { width: 100%; }
   .journey { padding: 80px 0; }
