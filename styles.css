@@ -47,7 +47,7 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
 .hero-note > span:first-child { grid-row: span 2; color: var(--accent); font: 14px var(--serif); }
 .hero-note strong { color: var(--ink); font-size: 10px; font-weight: 500; letter-spacing: .03em; }
 .hero-visual { position: relative; width: min(100%, 470px); height: 510px; justify-self: center; display: grid; place-items: center; }
-.portrait { z-index: 1; width: min(70%, 300px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); background: url("assets/Aristo_Alex.jpeg") center 42% / cover no-repeat; filter: grayscale(1); box-shadow: 0 30px 100px rgba(0,0,0,.5); }
+.portrait { z-index: 1; width: min(70%, 300px); aspect-ratio: 1; border: 1px solid rgba(255,255,255,.55); background: url("assets/aristo-alex.jpg?v=2") center 42% / cover no-repeat; box-shadow: 0 30px 100px rgba(0,0,0,.5); }
 .portrait-caption { position: absolute; z-index: 2; left: 50%; bottom: 68px; width: min(70%, 300px); display: flex; justify-content: space-between; gap: 8px; transform: translateX(-50%); font-size: 7px; letter-spacing: .13em; text-shadow: 0 1px 5px #000; }
 .portrait-caption span:last-child { color: #d2ccc4; }
 .orbit { position: absolute; width: 410px; height: 410px; border: 1px solid rgba(238,232,224,.13); border-radius: 50%; }
