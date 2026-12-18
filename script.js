@@ -86,21 +86,21 @@ const projectReference = document.getElementById("project-reference");
 let activeServiceCard = null;
 
 const servicePrompts = {
-  "Photo Designing": {
-    prompt: "What do you need designed or retouched?",
-    placeholder: "Describe the images, poster, event, or key visual you have in mind…"
+  "Artificial Services": {
+    prompt: "What creative motion project do you need?",
+    placeholder: "Describe the motion work, visual effects, edits, or creative direction you have in mind…"
   },
-  "Video Designing": {
-    prompt: "What kind of video or edit do you need?",
-    placeholder: "Share the platform, footage, style, or stream graphics you need…"
+  "Aperture Services": {
+    prompt: "What visual or photo design do you need?",
+    placeholder: "Describe the photos, posters, key visual, event, or brand artwork you have in mind…"
   },
-  "3D Designing": {
-    prompt: "What would you like to bring into 3D?",
-    placeholder: "Describe the product, scene, style, and where the render will be used…"
+  "Animation Services": {
+    prompt: "What kind of animation do you need?",
+    placeholder: "Share the 2D or 3D style, duration, story, characters, and where it will be used…"
   },
-  "UI UX Designing": {
-    prompt: "What experience or interface are you planning?",
-    placeholder: "Tell me about the app, website, audience, or brand system…"
+  "Architectural Services": {
+    prompt: "What architectural or spatial project do you need?",
+    placeholder: "Describe the space, building, render style, dimensions, and intended use…"
   }
 };
 
