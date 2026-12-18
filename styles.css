@@ -148,13 +148,9 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
 .connect-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .connect-card { min-height: 108px; position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 7px; padding: 22px 16px 14px; border: 1px solid var(--line); background: var(--panel); transition: border-color .2s ease, transform .2s ease, background .2s ease; }
 .connect-card:hover { transform: translateY(-4px); border-color: var(--accent); background-color: #20201e; }
-.beacons-card:hover { background-color: var(--accent); }
 .connect-card strong { font: 500 17px var(--serif); }
-.beacons-card { background: #e9e5df; border-color: #e9e5df; color: #131313; }
-.beacons-card .connect-icon-label { color: #69635c; }
 .connect-arrow { position: absolute; right: 12px; top: 12px; color: var(--accent); font-size: 15px; transition: transform .2s ease; }
 .connect-card:hover .connect-arrow { transform: translate(2px, -2px); }
-.beacons-card .connect-arrow { color: #131313; }
 .platform-note { display: grid; grid-template-columns: 10% 1fr; gap: 20px; margin: 55px 0 0 10%; padding-top: 18px; border-top: 1px solid var(--line); }
 .platform-note > span { padding-top: 3px; color: var(--muted); font-size: 8px; letter-spacing: .16em; }
 .platform-note p { margin: 0; color: #a4a19c; font-size: 10px; line-height: 1.9; }
