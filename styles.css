@@ -105,6 +105,24 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
 .service-card:hover .service-arrow { transform: translate(2px, -2px); }
 .service-card:focus-visible { outline-offset: 4px; }
 
+.packs { padding-top: 120px; padding-bottom: 125px; background: #111110; }
+.packs-heading { margin: 45px 0 34px 10%; }
+.packs-heading h2 { margin: 0; font: 500 clamp(38px, 5vw, 62px)/1.12 var(--serif); letter-spacing: -.04em; }
+.packs-heading p { max-width: 510px; margin: 18px 0 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+.pack-table-wrap { margin-left: 10%; overflow-x: auto; border: 1px solid var(--line); }
+.pack-table { width: 100%; min-width: 820px; border-collapse: collapse; table-layout: fixed; background: rgba(255,255,255,.012); }
+.pack-table th, .pack-table td { padding: 15px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.pack-table tr:last-child th, .pack-table tr:last-child td { border-bottom: 0; }
+.pack-table th:last-child, .pack-table td:last-child { border-right: 0; }
+.pack-table thead th { height: 96px; background: #1d1d1b; color: var(--ink); font: 500 12px/1.4 var(--sans); }
+.pack-table thead th:first-child { width: 18%; color: var(--muted); }
+.pack-table thead th strong { display: block; margin-bottom: 10px; color: var(--accent); font: 500 18px var(--serif); letter-spacing: .04em; }
+.pack-table thead th span { display: block; font-size: 10px; line-height: 1.5; }
+.pack-table tbody th { width: 18%; color: #c7c3bc; background: rgba(255,255,255,.018); font-size: 10px; line-height: 1.5; }
+.pack-table td { color: var(--muted); font-size: 10px; line-height: 1.65; }
+.pack-table tbody tr:hover th, .pack-table tbody tr:hover td { background: rgba(213,185,162,.035); }
+.pack-unavailable { color: #77736d; font-size: 16px; }
+
 .request-dialog { width: min(560px, calc(100% - 32px)); max-height: min(88vh, 760px); padding: 28px; overflow-y: auto; border: 1px solid rgba(213,185,162,.42); background: #171716; color: var(--ink); box-shadow: 0 30px 100px rgba(0,0,0,.7); }
 .request-dialog[open] { animation: dialog-enter .22s ease-out both; }
 .request-dialog::backdrop { background: rgba(0,0,0,.78); backdrop-filter: blur(7px); }
@@ -182,7 +200,7 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
   .orbit { width: 340px; height: 340px; }
   .orbit-two { width: 420px; height: 420px; }
   .section-wrap { padding-right: 7vw; padding-left: 7vw; }
-  .services-heading, .service-list, .portfolio-heading, .portfolio-grid, .connect-content, .platform-note { margin-left: 5%; }
+  .services-heading, .service-list, .portfolio-heading, .portfolio-grid, .packs-heading, .pack-table-wrap, .connect-content, .platform-note { margin-left: 5%; }
   .platform-note { grid-template-columns: 18% 1fr; }
 }
 @media (max-width: 640px) {
@@ -227,6 +245,11 @@ h1 em, h2 em { color: var(--accent); font-weight: 500; }
   .service-info strong span { display: block; font-size: 12px; }
   .service-audience { font-size: 9px; line-height: 1.5; }
   .service-arrow { grid-column: 3; grid-row: 1 / span 2; }
+  .packs { padding-top: 85px; padding-bottom: 90px; }
+  .packs-heading { margin: 36px 0 25px; }
+  .packs-heading h2 { font-size: 44px; }
+  .packs-heading p { margin-top: 15px; }
+  .pack-table-wrap { margin: 0; }
   .request-dialog { padding: 22px 18px; }
   .request-dialog h2 { font-size: 26px; }
   .request-field-row { grid-template-columns: 1fr; gap: 0; }
