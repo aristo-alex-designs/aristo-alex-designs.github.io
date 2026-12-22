@@ -6,6 +6,27 @@ if (year) {
 
 const serviceCards = [...document.querySelectorAll(".service-card")];
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const primaryNavigation = document.getElementById("primary-navigation");
+const menuToggle = document.querySelector(".menu-toggle");
+
+menuToggle?.addEventListener("click", () => {
+  const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+  menuToggle.setAttribute("aria-expanded", String(!isOpen));
+  primaryNavigation?.classList.toggle("is-open", !isOpen);
+});
+
+primaryNavigation?.addEventListener("click", (event) => {
+  if (!event.target.closest("a")) return;
+  primaryNavigation.classList.remove("is-open");
+  menuToggle?.setAttribute("aria-expanded", "false");
+});
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape" || menuToggle?.getAttribute("aria-expanded") !== "true") return;
+  primaryNavigation?.classList.remove("is-open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.focus();
+});
 
 if ("IntersectionObserver" in window && !prefersReducedMotion.matches) {
   const revealItems = document.querySelectorAll(
@@ -31,6 +52,54 @@ function makeMailto(subject, body) {
   return `mailto:aristoalexdesigns@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
+const packTable = document.querySelector(".pack-table");
+const mobilePackList = document.getElementById("pack-mobile-list");
+
+function renderMobilePackages() {
+  if (!packTable || !mobilePackList) return;
+
+  const packageHeaders = [...packTable.querySelectorAll("thead th")].slice(1);
+  const featureRows = [...packTable.querySelectorAll("tbody tr")];
+
+  packageHeaders.forEach((header, packageIndex) => {
+    const packageName = header.querySelector("strong").textContent;
+    const article = document.createElement("article");
+    article.className = "pack-mobile-card";
+
+    const title = document.createElement("h3");
+    title.textContent = packageName;
+    article.append(title);
+
+    const price = document.createElement("p");
+    price.className = "pack-mobile-price";
+    price.textContent = header.querySelector("span").textContent;
+    article.append(price);
+
+    const details = document.createElement("dl");
+    featureRows.forEach((row) => {
+      const feature = document.createElement("div");
+      const label = document.createElement("dt");
+      label.textContent = row.querySelector("th").textContent;
+      const value = document.createElement("dd");
+      value.textContent = row.querySelectorAll("td")[packageIndex].textContent.trim();
+      feature.append(label, value);
+      details.append(feature);
+    });
+    article.append(details);
+
+    const choosePackage = document.createElement("a");
+    choosePackage.className = "pack-select";
+    choosePackage.href = `mailto:aristoalexdesigns@gmail.com?subject=${encodeURIComponent(`AAD STUDIOS ${packageName} Package Request`)}`;
+    choosePackage.dataset.package = packageName;
+    choosePackage.textContent = `Choose ${packageName}`;
+    article.append(choosePackage);
+
+    mobilePackList.append(article);
+  });
+}
+
+renderMobilePackages();
+
 const requestDialog = document.getElementById("request-dialog");
 const requestTitle = document.getElementById("request-title");
 const requestDescription = document.getElementById("request-description");
@@ -46,6 +115,7 @@ const projectDeadline = document.getElementById("project-deadline");
 const projectBudget = document.getElementById("project-budget");
 const projectReference = document.getElementById("project-reference");
 let activeServiceCard = null;
+let activePackage = null;
 
 const servicePrompts = {
   "Artificial Services": {
@@ -71,7 +141,10 @@ function buildRequestBody() {
   const lines = [
     "Hello Aristo,",
     "",
-    `I'd like to request ${service}.`,
+    activePackage
+      ? `I'm interested in the AAD STUDIOS ${activePackage} package.`
+      : `I'd like to request ${service}.`,
+    ...(activePackage ? ["Please confirm the package inclusions, final price, and delivery schedule for my project."] : []),
     "",
     `Name: ${clientName.value.trim() || "Not provided"}`,
     `Reply email: ${clientEmail.value.trim() || "Not provided"}`,
@@ -89,7 +162,7 @@ function buildRequestBody() {
 }
 
 function updateRequestPreview() {
-  if (!activeServiceCard) return;
+  if (!activeServiceCard && !activePackage) return;
   requestMessage.value = buildRequestBody();
   openEmail.href = makeMailto(requestSubject.value, requestMessage.value);
 }
@@ -109,30 +182,47 @@ serviceCards.forEach((card) => {
 
     event.preventDefault();
     const service = card.dataset.service;
-    activeServiceCard = card;
-    const subject = `${service} Request`;
-    const prompt = servicePrompts[service] || {
-      prompt: "What are you looking to create?",
-      placeholder: "Share a few details about your project…"
-    };
-
-    requestTitle.textContent = `Let's talk ${service}.`;
-    requestDescription.textContent = `Tell me a little about your ${service.toLowerCase()} project. Your answers will be added to an email draft for you to review.`;
-    requestSubject.value = subject;
-    projectPrompt.textContent = prompt.prompt;
-    projectDetails.placeholder = prompt.placeholder;
-    clientName.value = "";
-    clientEmail.value = "";
-    projectDetails.value = "";
-    projectDeadline.value = "";
-    projectBudget.value = "";
-    projectReference.value = "";
-    updateRequestPreview();
-    requestStatus.textContent = "";
-    requestDialog.showModal();
-    projectDetails.focus();
+    openRequest({ serviceCard: card });
   });
 });
+
+function openRequest({ serviceCard = null, packageName = null }) {
+  activeServiceCard = serviceCard;
+  activePackage = packageName;
+  const service = serviceCard?.dataset.service;
+  const prompt = servicePrompts[service] || {
+    prompt: "What business and materials should this package cover?",
+    placeholder: "Tell me about your business, required items, location, and any preferred delivery schedule…"
+  };
+
+  requestTitle.textContent = service ? `Let's talk ${service}.` : `Let's plan your ${packageName} pack.`;
+  requestDescription.textContent = service
+    ? `Tell me a little about your ${service.toLowerCase()} project. Your answers will be added to an email draft for you to review.`
+    : `Tell me about your business and package needs. The final quote will confirm the exact inclusions, costs, and schedule.`;
+  requestSubject.value = service ? `${service} Request` : `AAD STUDIOS ${packageName} Package Request`;
+  projectPrompt.textContent = prompt.prompt;
+  projectDetails.placeholder = prompt.placeholder;
+  clientName.value = "";
+  clientEmail.value = "";
+  projectDetails.value = "";
+  projectDeadline.value = "";
+  projectBudget.value = "";
+  projectReference.value = "";
+  updateRequestPreview();
+  requestStatus.textContent = "";
+  requestDialog.showModal();
+  projectDetails.focus();
+}
+
+function handlePackageRequest(event) {
+  const packageLink = event.target.closest("[data-package]");
+  if (!packageLink || typeof requestDialog?.showModal !== "function") return;
+  event.preventDefault();
+  openRequest({ packageName: packageLink.dataset.package });
+}
+
+document.querySelector(".pack-actions")?.addEventListener("click", handlePackageRequest);
+mobilePackList?.addEventListener("click", handlePackageRequest);
 
 [
   clientName,

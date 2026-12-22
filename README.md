@@ -1,10 +1,21 @@
 # Aristo Alex Designs
 
-Personal website for Aristo Alex Designs, powered by AAD STUDIOS. The site shares Aristo's creative identity, current learning journey in Python, and links to his public profiles.
+Personal portfolio and AAD STUDIOS website for Aristo Alex. It introduces creative services, links to real portfolio profiles, and presents three print and branding packages.
 
-The services section lists starting prices in INR and converts them to USD, EUR, or GBP using live rates from open.er-api.com. If the exchange-rate service is unavailable, the INR prices remain available. Selecting a service opens a guided, service-specific request form. Customers can add project details, contact information, a timeline, budget, and reference link, then copy the generated request or open it in an email app.
+## Website features
 
-The portfolio section links directly to the owner's Vimeo, Dribbble, Behance, and ArtStation profiles so visitors can browse real work there. It does not use mock project thumbnails or invented project descriptions.
+- Responsive social and portfolio profile links.
+- Creative services with a guided email request form.
+- AAD STUDIOS BASIC, PREMIUM, and ADVANCE package comparison.
+- Package-specific quote requests; final quotes confirm exact inclusions, production and print costs, delivery or installation, and the project schedule.
+- Responsive navigation and mobile-friendly package cards.
+
+## Portfolio profiles
+
+- [Vimeo](https://vimeo.com/aristoalex)
+- [Dribbble](https://dribbble.com/aristo-alex)
+- [Behance](https://www.behance.net/aristoalex)
+- [ArtStation](https://www.artstation.com/aristoalex)
 
 ## Local preview
 
@@ -15,4 +26,3 @@ python3 -m http.server 8000
 ```
 
 Then visit `http://localhost:8000`.
-

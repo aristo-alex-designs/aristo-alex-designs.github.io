@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101010">
-  <meta name="description" content="Aristo Alex Designs — the creative home of Aristo Alex and AAD STUDIOS. Design, curiosity, and a growing journey into code.">
+  <meta name="description" content="AAD STUDIOS by Aristo Alex creates visual design, motion, animation, architectural visuals, and print branding packages for businesses and creators.">
   <meta property="og:title" content="Aristo Alex Designs — AAD STUDIOS">
-  <meta property="og:description" content="A creative identity growing into code. Meet Aristo Alex, explore AAD STUDIOS, and find all the links.">
+  <meta property="og:description" content="Explore visual design, motion, animation, architectural visuals, and AAD STUDIOS print branding packages.">
   <meta property="og:type" content="website">
   <title>Aristo Alex Designs — AAD STUDIOS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,24 +20,25 @@
       <span class="monogram">AA</span>
       <span>ARISTO ALEX <small>DESIGNS</small></span>
     </a>
-    <nav aria-label="Main navigation">
+    <nav id="primary-navigation" aria-label="Main navigation">
       <a href="#links">Find me</a>
       <a href="#portfolio">Portfolio</a>
       <a href="#services">Services</a>
       <a href="#packs">Products</a>
-      <a class="nav-cta" href="#links">All profiles <span aria-hidden="true">↗</span></a>
+      <a class="nav-cta" href="#packs">Request a quote <span aria-hidden="true">↗</span></a>
     </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">Menu</button>
   </header>
 
   <main id="home">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <p class="eyebrow"><span class="status-dot"></span> The creative home of AAD STUDIOS</p>
-        <h1 id="hero-title">Design-minded.<br>Curious by <em>nature.</em></h1>
-        <p class="hero-intro">I'm Aristo Alex. I make space for creative ideas and I'm learning how to bring them to life with code, one step at a time.</p>
+        <h1 id="hero-title">Creative design<br>for brands that <em>stand out.</em></h1>
+        <p class="hero-intro">AAD STUDIOS creates visual design, motion, animation, and architectural visuals for businesses and creators.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#links">Explore my profiles <span aria-hidden="true">↗</span></a>
-          <a class="quiet-link" href="#portfolio">Explore my work <span aria-hidden="true">↓</span></a>
+          <a class="button button-light" href="#packs">Explore packages <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="#portfolio">View my work <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-note"><span>01</span><span>Currently learning</span><strong>Python &amp; the basics of code</strong></div>
       </div>
@@ -223,7 +224,8 @@
       <div class="packs-heading">
         <div>
           <h2 id="packs-title">AAD STUDIOS<br><em>3 PACKS.</em></h2>
-          <p>Complete creative and print-ready packages for local businesses, brands, and growing stores worldwide.</p>
+          <p>Creative and print-ready packages for shops, local businesses, and growing brands.</p>
+          <p class="pack-terms">Prices are starting estimates. Your final quote will confirm the package inclusions, production and print costs, delivery or installation, and the project schedule.</p>
         </div>
       </div>
       <div class="pack-table-wrap" tabindex="0" aria-label="AAD STUDIOS three package comparison">
@@ -239,78 +241,84 @@
           <tbody>
             <tr>
               <th scope="row">Best For</th>
-              <td>New Shop, Small Business</td>
-              <td>Salon, Cafe, Clinic, Coaching</td>
-              <td>Showroom, Restaurant, Big Brand</td>
+              <td data-label="BASIC">New Shop, Small Business</td>
+              <td data-label="PREMIUM">Salon, Cafe, Clinic, Coaching</td>
+              <td data-label="ADVANCE">Showroom, Restaurant, Big Brand</td>
             </tr>
             <tr>
               <th scope="row">1. Card Design</th>
-              <td>1000 Visiting Cards</td>
-              <td>1000 Premium Cards (Matte)</td>
-              <td>1000 Luxury Cards (Spot UV)</td>
+              <td data-label="BASIC">1000 Visiting Cards</td>
+              <td data-label="PREMIUM">1000 Premium Cards (Matte)</td>
+              <td data-label="ADVANCE">1000 Luxury Cards (Spot UV)</td>
             </tr>
             <tr>
               <th scope="row">2. Poster Design</th>
-              <td>2 Posters</td>
-              <td>5 Posters</td>
-              <td>10 Posters + 1 Reel Cover</td>
+              <td data-label="BASIC">2 Posters</td>
+              <td data-label="PREMIUM">5 Posters</td>
+              <td data-label="ADVANCE">10 Posters + 1 Reel Cover</td>
             </tr>
             <tr>
               <th scope="row">3. Pamphlet Design</th>
-              <td>1000 Pamphlets (A5)</td>
-              <td>2000 Pamphlets (A5)</td>
-              <td>5000 Pamphlets (A4 + A5)</td>
+              <td data-label="BASIC">1000 Pamphlets (A5)</td>
+              <td data-label="PREMIUM">2000 Pamphlets (A5)</td>
+              <td data-label="ADVANCE">5000 Pamphlets (A4 + A5)</td>
             </tr>
             <tr>
               <th scope="row">4. Sticker / OWV</th>
-              <td>1 Sticker Design</td>
-              <td>2 Sticker + 1 OWV</td>
-              <td>Full Shop Branding + OWV</td>
+              <td data-label="BASIC">1 Sticker Design</td>
+              <td data-label="PREMIUM">2 Sticker + 1 OWV</td>
+              <td data-label="ADVANCE">Full Shop Branding + OWV</td>
             </tr>
             <tr>
               <th scope="row">5. Flex Banner</th>
-              <td>1 Flex (4x6 ft)</td>
-              <td>2 Flex (4x6 ft + 6x10 ft)</td>
-              <td>3 Flex (Up to 8x12 ft)</td>
+              <td data-label="BASIC">1 Flex (4x6 ft)</td>
+              <td data-label="PREMIUM">2 Flex (4x6 ft + 6x10 ft)</td>
+              <td data-label="ADVANCE">3 Flex (Up to 8x12 ft)</td>
             </tr>
             <tr>
               <th scope="row">6. Sunpack 3mm/5mm</th>
-              <td>1 Board (2x3 ft)</td>
-              <td>2 Boards (3x4 ft)</td>
-              <td>4 Boards (Custom)</td>
+              <td data-label="BASIC">1 Board (2x3 ft)</td>
+              <td data-label="PREMIUM">2 Boards (3x4 ft)</td>
+              <td data-label="ADVANCE">4 Boards (Custom)</td>
             </tr>
             <tr>
               <th scope="row">7. Sunboard 3mm/5mm</th>
-              <td>1 Board (2x3 ft)</td>
-              <td>1 Board (3x4 ft) + Menu</td>
-              <td>2 Boards + Menu + Rate List</td>
+              <td data-label="BASIC">1 Board (2x3 ft)</td>
+              <td data-label="PREMIUM">1 Board (3x4 ft) + Menu</td>
+              <td data-label="ADVANCE">2 Boards + Menu + Rate List</td>
             </tr>
             <tr>
               <th scope="row">8. 2D Backlight Board</th>
-              <td><span class="pack-unavailable">×</span></td>
-              <td>1 Board (3x2 ft)</td>
-              <td>1 Big Board (4x3 ft) With LED</td>
+              <td data-label="BASIC"><span class="pack-unavailable">×</span></td>
+              <td data-label="PREMIUM">1 Board (3x2 ft)</td>
+              <td data-label="ADVANCE">1 Big Board (4x3 ft) With LED</td>
             </tr>
             <tr>
               <th scope="row">9. 3D Acrylic Letter Board</th>
-              <td><span class="pack-unavailable">×</span></td>
-              <td><span class="pack-unavailable">×</span></td>
-              <td>1 Full 3D Board With LED</td>
+              <td data-label="BASIC"><span class="pack-unavailable">×</span></td>
+              <td data-label="PREMIUM"><span class="pack-unavailable">×</span></td>
+              <td data-label="ADVANCE">1 Full 3D Board With LED</td>
             </tr>
             <tr>
               <th scope="row">Extra FREE</th>
-              <td>1 WhatsApp DP</td>
-              <td>3 Instagram Posts + DP</td>
-              <td>Logo + 5 Posts + Google Setup</td>
+              <td data-label="BASIC">1 WhatsApp DP</td>
+              <td data-label="PREMIUM">3 Instagram Posts + DP</td>
+              <td data-label="ADVANCE">Logo + 5 Posts + Google Setup</td>
             </tr>
             <tr>
               <th scope="row">Delivery</th>
-              <td>3-4 Days</td>
-              <td>4-5 Days</td>
-              <td>5-7 Days</td>
+              <td data-label="BASIC">3-4 Days</td>
+              <td data-label="PREMIUM">4-5 Days</td>
+              <td data-label="ADVANCE">5-7 Days</td>
             </tr>
           </tbody>
         </table>
+      </div>
+      <div class="pack-mobile-list" id="pack-mobile-list" aria-label="AAD STUDIOS package details"></div>
+      <div class="pack-actions" role="group" aria-label="Request a package quote">
+        <a class="pack-select" href="mailto:aristoalexdesigns@gmail.com?subject=AAD%20STUDIOS%20BASIC%20Package%20Request" data-package="BASIC">Choose BASIC</a>
+        <a class="pack-select" href="mailto:aristoalexdesigns@gmail.com?subject=AAD%20STUDIOS%20PREMIUM%20Package%20Request" data-package="PREMIUM">Choose PREMIUM</a>
+        <a class="pack-select" href="mailto:aristoalexdesigns@gmail.com?subject=AAD%20STUDIOS%20ADVANCE%20Package%20Request" data-package="ADVANCE">Choose ADVANCE</a>
       </div>
     </section>
 
