@@ -13,6 +13,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+<script>try { if (localStorage.getItem("aristo-theme") === "light") document.documentElement.dataset.theme = "light"; } catch (e) {}</script>
+<style>
+  .theme-setting { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink); }
+  .theme-setting select { border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; background: var(--panel); color: var(--ink); font: inherit; cursor: pointer; }
+  .theme-setting select:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  html[data-theme="light"] { color-scheme: light; --ink: #211d19; --muted: #665e57; --line: rgba(43,35,30,.18); --night: #f7f3ee; --panel: #fffaf4; --accent: #80563b; }
+  html[data-theme="light"] .hero { background: radial-gradient(ellipse at 73% 50%, #e6d8cb 0, #f0e7de 35%, var(--night) 75%); }
+  html[data-theme="light"] .packs { background: #f4ede6; }
+  html[data-theme="light"] .orbit { border-color: rgba(43,35,30,.2); }
+  html[data-theme="light"] .portrait-caption { text-shadow: none; }
+  html[data-theme="light"] .portfolio { background: #f4ede6; }
+  html[data-theme="light"] .services { background: #eee7df; }
+  html[data-theme="light"] .portfolio-tile { background: linear-gradient(135deg, #f3e7dc, #fffaf4); }
+  html[data-theme="light"] .portfolio-tile:hover { background: linear-gradient(135deg, #ead7c7, #fffaf4); }
+  html[data-theme="light"] .portfolio-monogram { color: rgba(43,35,30,.1); }
+  html[data-theme="light"] .site-header nav, html[data-theme="light"] .hero-intro, html[data-theme="light"] .quiet-link, html[data-theme="light"] .portrait-caption span:last-child, html[data-theme="light"] .portfolio-open, html[data-theme="light"] .service-info strong span, html[data-theme="light"] .packs-heading .pack-terms, html[data-theme="light"] .pack-table tbody th, html[data-theme="light"] .platform-note p { color: #514941; }
+  html[data-theme="light"] .button-light { color: #fffaf4; }
+  html[data-theme="light"] .button-light:hover { color: #fffaf4; }
+  html[data-theme="light"] .pack-table thead th, html[data-theme="light"] .request-dialog { background: #eee7df; }
+  html[data-theme="light"] .request-field input, html[data-theme="light"] .request-field textarea, html[data-theme="light"] .request-field select { background: #fffaf4; color: var(--ink); }
+  html[data-theme="light"] .request-field input[readonly] { color: #514941; }
+  html[data-theme="light"] .connect-card:hover { background: #eee7df; }
+  html[data-theme="light"] .closing { background: radial-gradient(ellipse at center, #eadbcc 0, #f7f3ee 100%); }
+  @media (max-width: 640px) { .theme-setting { padding: 12px 0; } html[data-theme="light"] .site-header nav { background: var(--panel); } }
+  </style>
+  <script>document.addEventListener("DOMContentLoaded", function () { const nav = document.getElementById("primary-navigation"); if (!nav) return; const label = document.createElement("label"); label.className = "theme-setting"; label.textContent = "Theme"; const select = document.createElement("select"); select.setAttribute("aria-label", "Theme"); select.innerHTML = '<option value="dark">Dark</option><option value="light">Light</option>'; select.value = document.documentElement.dataset.theme === "light" ? "light" : "dark"; select.addEventListener("change", function () { document.documentElement.dataset.theme = select.value; try { localStorage.setItem("aristo-theme", select.value); } catch (e) {} }); label.appendChild(select); nav.appendChild(label); });</script>
 </head>
 <body>
   <header class="site-header">
